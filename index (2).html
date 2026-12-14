@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>စိတ်ဆိုးပြေပြီလား 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 22px; font-family: system-ui, "Noto Sans Myanmar", sans-serif;
+      background: linear-gradient(135deg, #ffe1ec, #f3e5ff 55%, #fff0d9);
+      color: #623b55; overflow: hidden;
+    }
+    .card {
+      width: min(100%, 430px); text-align: center; padding: 34px 24px;
+      background: rgba(255,255,255,.88); border: 1px solid #fff;
+      border-radius: 28px; box-shadow: 0 18px 55px rgba(166, 91, 137, .18);
+      position: relative;
+    }
+    .heart { font-size: 58px; animation: beat 1s infinite; }
+    @keyframes beat { 50% { transform: scale(1.16); } }
+    h1 { font-size: clamp(24px, 6vw, 32px); margin: 12px 0; }
+    p { line-height: 1.9; font-size: 16px; margin: 12px 0 22px; }
+    .buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; min-height: 54px; }
+    button {
+      border: 0; border-radius: 999px; padding: 13px 22px; font-size: 16px;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+      box-shadow: 0 7px 18px rgba(125, 68, 105, .14);
+      transition: transform .18s, background .18s;
+    }
+    #yes { color: white; background: #ed76a5; }
+    #yes:hover { transform: translateY(-3px) scale(1.04); background: #e85c95; }
+    #no {
+      color: #805b75; background: #f4e8f0; position: relative;
+      touch-action: manipulation;
+    }
+    #message { min-height: 58px; margin-top: 22px; font-weight: 700; color: #d45b91; }
+    .small { font-size: 13px; color: #a47d98; margin-top: 12px; }
+    .floating {
+      position: fixed; pointer-events: none; opacity: .7;
+      animation: floatUp 5s linear forwards; font-size: 22px;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0); opacity: .8; }
+      to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">🥺💗</div>
+    <h1>စိတ်ဆိုးပြေပြီလား အမရေ?</h1>
+    <p>
+      စိတ်မကောင်းဖြစ်သွားစေခဲ့ရင် တကယ်တောင်းပန်ပါတယ်နော်။<br>
+      အမ စိတ်ဆိုးနေတာလေး ပြေသွားစေချင်လို့ပါ။<br>
+      ပြုံးပြပါဦးနော်… 🌷
+    </p>
+    <div class="buttons">
+      <button id="yes">ပြေပြီနော် 💕</button>
+      <button id="no">မပြေသေးဘူး 😤</button>
+    </div>
+    <div id="message" aria-live="polite"></div>
+    <div class="small">အမရဲ့အပြုံးလေးကို ပြန်မြင်ချင်လို့ပါ 🤍</div>
+  </main>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const message = document.getElementById('message');
+    let attempts = 0;
+
+    function dodge() {
+      attempts++;
+      const pad = 18;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = (pad + Math.random() * (maxX - pad)) + 'px';
+      noBtn.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
+      const lines = [
+        'ဟိုင်း… မပြေသေးဘူးဆိုပြီး မနှိပ်နဲ့ဦးလေ 🥹',
+        'မပြေသေးဘူးလား… ထပ်ပြီးတောင်းပန်ပါတယ်နော် 💗',
+        'ဒီခလုတ်လေးကတော့ အဖမ်းမခံဘူးတဲ့ 😂',
+        'အမ စိတ်ပြေတဲ့အထိ ချော့နေမှာနော် 🌸'
+      ];
+      message.textContent = lines[(attempts - 1) % lines.length];
+    }
+
+    noBtn.addEventListener('pointerenter', dodge);
+    noBtn.addEventListener('click', dodge);
+    noBtn.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      dodge();
+    }, { passive: false });
+
+    yesBtn.addEventListener('click', () => {
+      document.querySelector('.heart').textContent = '🥰💖';
+      document.querySelector('h1').textContent = 'အမ စိတ်ပြေသွားပြီနော်! 🎉';
+      message.textContent = 'အရမ်းဝမ်းသာတာပဲ။ ချစ်တယ်နော် အမရေ 💗';
+      noBtn.style.display = 'none';
+      yesBtn.textContent = 'ဟေးးး! 💞';
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'floating';
+          heart.textContent = ['💗','💕','🌸','✨'][Math.floor(Math.random()*4)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = (65 + Math.random() * 30) + 'vh';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 5200);
+        }, i * 90);
+      }
+    });
+  </script>
+</body>
+</html>
